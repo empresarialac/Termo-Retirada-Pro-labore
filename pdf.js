@@ -25,7 +25,7 @@
         } catch (e) { resolve(null); }
       };
       img.onerror = function () { resolve(null); };
-      img.src = 'assets/logo.png';
+      img.src = 'logo.png';
     });
   }
 
