@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Termo de Ciência e Decisão — Retirada de Pró-labore | Empresarial Assessoria Contábil</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <div id="faixaDemo" class="faixa-demo" hidden>
+    MODO DEMONSTRAÇÃO — o termo é gerado normalmente, mas não é enviado ao escritório.
+  </div>
+
+  <header class="cabecalho">
+    <div class="cabecalho-interno">
+      <img src="assets/logo.png" alt="Empresarial Assessoria Contábil" class="logo">
+      <div class="cabecalho-titulo">
+        <span class="sobretitulo">Termo de Ciência e Decisão do Cliente</span>
+        <h1>Retirada de Pró-labore pelos Sócios</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina">
+
+    <!-- Indicador de etapas -->
+    <nav class="progresso" aria-label="Etapas do termo">
+      <div class="progresso-barra"><div id="progressoPreenchido" class="progresso-preenchido"></div></div>
+      <ol id="listaEtapas" class="progresso-etapas"></ol>
+      <p id="progressoTexto" class="progresso-texto"></p>
+    </nav>
+
+    <form id="formTermo" class="documento" novalidate autocomplete="on">
+
+      <!-- ETAPA 1 — EMPRESA -->
+      <section class="etapa" data-etapa="1" data-nome="Empresa">
+        <header class="etapa-cabecalho">
+          <span class="etapa-numero">Etapa 1</span>
+          <h2>Identificação da empresa</h2>
+        </header>
+        <div class="grade">
+          <div class="campo col-2">
+            <label for="razaoSocial">Razão social <span class="obr">*</span></label>
+            <input id="razaoSocial" name="razaoSocial" type="text" required maxlength="150" autocomplete="organization">
+          </div>
+          <div class="campo col-2">
+            <label for="nomeFantasia">Nome fantasia</label>
+            <input id="nomeFantasia" name="nomeFantasia" type="text" maxlength="150">
+          </div>
+          <div class="campo">
+            <label for="cnpj">CNPJ <span class="obr">*</span></label>
+            <input id="cnpj" name="cnpj" type="text" inputmode="numeric" required data-mascara="cnpj" placeholder="00.000.000/0000-00">
+          </div>
+          <div class="campo">
+            <label for="emailEmpresa">E-mail da empresa <span class="obr">*</span></label>
+            <input id="emailEmpresa" name="emailEmpresa" type="email" required maxlength="120" autocomplete="email">
+          </div>
+          <div class="campo">
+            <label for="telefoneEmpresa">Telefone</label>
+            <input id="telefoneEmpresa" name="telefoneEmpresa" type="tel" inputmode="numeric" data-mascara="telefone" placeholder="(00) 00000-0000">
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 2 — RESPONSÁVEL -->
+      <section class="etapa" data-etapa="2" data-nome="Responsável" hidden>
+        <header class="etapa-cabecalho">
+          <span class="etapa-numero">Etapa 2</span>
+          <h2>Identificação do responsável</h2>
+        </header>
+        <p class="nota">Pessoa que assina o termo em nome da empresa (sócio administrador ou representante com poderes).</p>
+        <div class="grade">
+          <div class="campo col-2">
+            <label for="nomeResponsavel">Nome completo <span class="obr">*</span></label>
+            <input id="nomeResponsavel" name="nomeResponsavel" type="text" required maxlength="120" autocomplete="name">
+          </div>
+          <div class="campo">
+            <label for="cpfResponsavel">CPF <span class="obr">*</span></label>
+            <input id="cpfResponsavel" name="cpfResponsavel" type="text" inputmode="numeric" required data-mascara="cpf" placeholder="000.000.000-00">
+          </div>
+          <div class="campo">
+            <label for="cargoResponsavel">Cargo / função <span class="obr">*</span></label>
+            <input id="cargoResponsavel" name="cargoResponsavel" type="text" required maxlength="80" placeholder="Ex.: Sócio administrador">
+          </div>
+          <div class="campo">
+            <label for="emailResponsavel">E-mail <span class="obr">*</span></label>
+            <input id="emailResponsavel" name="emailResponsavel" type="email" required maxlength="120">
+          </div>
+          <div class="campo">
+            <label for="telefoneResponsavel">Telefone</label>
+            <input id="telefoneResponsavel" name="telefoneResponsavel" type="tel" inputmode="numeric" data-mascara="telefone" placeholder="(00) 00000-0000">
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 3 — ORIENTAÇÃO -->
+      <section class="etapa" data-etapa="3" data-nome="Orientação" hidden>
+        <header class="etapa-cabecalho">
+          <span class="etapa-numero">Etapa 3</span>
+          <h2 id="tituloOrientacao"></h2>
+        </header>
+        <div id="conteudoOrientacao" class="texto-documento"></div>
+        <label class="aceite">
+          <input type="checkbox" id="aceiteOrientacao" required>
+          <span id="textoAceiteOrientacao"></span>
+        </label>
+      </section>
+
+      <!-- ETAPA 4 — CIÊNCIA -->
+      <section class="etapa" data-etapa="4" data-nome="Ciência" hidden>
+        <header class="etapa-cabecalho">
+          <span class="etapa-numero">Etapa 4</span>
+          <h2 id="tituloCiencia"></h2>
+        </header>
+        <div id="itensCiencia" class="texto-documento"></div>
+      </section>
+
+      <!-- ETAPA 5 — DECISÃO -->
+      <section class="etapa" data-etapa="5" data-nome="Decisão" hidden>
+        <header class="etapa-cabecalho">
+          <span class="etapa-numero">Etapa 5</span>
+          <h2 id="tituloDecisao"></h2>
+        </header>
+        <p class="texto-documento" id="introDecisao"></p>
+        <div id="opcoesDecisao" class="opcoes" role="radiogroup" aria-label="Decisão da empresa"></div>
+
+        <div id="blocoCompetencia" class="campo campo-destaque" hidden>
+          <label for="competenciaInicio">Competência de início (ou de vigência) do pró-labore <span class="obr">*</span></label>
+          <input id="competenciaInicio" name="competenciaInicio" type="text" inputmode="numeric" data-mascara="competencia" placeholder="mm/aaaa">
+        </div>
+
+        <div id="blocoNaoAdotar" hidden>
+          <div class="campo campo-destaque">
+            <label for="motivoDecisao">Motivo da decisão (opcional)</label>
+            <textarea id="motivoDecisao" name="motivoDecisao" rows="3" maxlength="600"></textarea>
+          </div>
+          <label class="aceite aceite-alerta">
+            <input type="checkbox" id="aceiteRiscos">
+            <span id="textoAceiteRiscos"></span>
+          </label>
+        </div>
+
+        <div class="quadro quadro-info" id="avisoAdministrador"></div>
+        <div class="quadro quadro-atencao"><strong>ATENÇÃO:</strong> <span id="textoAtencaoDecisao"></span></div>
+      </section>
+
+      <!-- ETAPA 6 — DECLARAÇÃO -->
+      <section class="etapa" data-etapa="6" data-nome="Declaração" hidden>
+        <header class="etapa-cabecalho">
+          <span class="etapa-numero">Etapa 6</span>
+          <h2 id="tituloDeclaracao"></h2>
+        </header>
+        <div id="textoDeclaracao" class="texto-documento declaracao"></div>
+        <label class="aceite">
+          <input type="checkbox" id="aceiteDeclaracao" required>
+          <span id="textoAceiteDeclaracao"></span>
+        </label>
+      </section>
+
+      <!-- ETAPA 7 — ASSINATURA -->
+      <section class="etapa" data-etapa="7" data-nome="Assinatura" hidden>
+        <header class="etapa-cabecalho">
+          <span class="etapa-numero">Etapa 7</span>
+          <h2>Assinatura</h2>
+        </header>
+        <div class="grade">
+          <div class="campo col-2">
+            <label for="assinaturaNome">Nome completo do responsável <span class="obr">*</span></label>
+            <input id="assinaturaNome" type="text" required maxlength="120">
+          </div>
+          <div class="campo">
+            <label for="assinaturaCpf">CPF <span class="obr">*</span></label>
+            <input id="assinaturaCpf" type="text" inputmode="numeric" required data-mascara="cpf" placeholder="000.000.000-00">
+          </div>
+          <div class="campo">
+            <label for="assinaturaData">Data da assinatura</label>
+            <input id="assinaturaData" type="text" readonly>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Assine no quadro abaixo <span class="obr">*</span></label>
+          <div class="assinatura-area">
+            <canvas id="canvasAssinatura" aria-label="Área de assinatura"></canvas>
+            <span class="assinatura-linha"></span>
+            <span id="assinaturaDica" class="assinatura-dica">Use o mouse ou o dedo para assinar</span>
+          </div>
+          <button type="button" id="btnLimparAssinatura" class="botao botao-secundario botao-pequeno">LIMPAR ASSINATURA</button>
+        </div>
+
+        <div class="quadro quadro-info texto-pequeno" id="textoLgpd"></div>
+        <label class="aceite">
+          <input type="checkbox" id="aceiteLgpd" required>
+          <span id="textoAceiteLgpd"></span>
+        </label>
+      </section>
+
+      <!-- ETAPA 8 — REVISÃO -->
+      <section class="etapa" data-etapa="8" data-nome="Revisão" hidden>
+        <header class="etapa-cabecalho">
+          <span class="etapa-numero">Etapa 8</span>
+          <h2>Revisão e confirmação</h2>
+        </header>
+        <p class="nota">Confira as informações antes de formalizar. Para corrigir, use o botão Voltar.</p>
+        <div id="resumoRevisao" class="resumo"></div>
+      </section>
+
+      <!-- Mensagens de validação -->
+      <div id="mensagemErro" class="mensagem-erro" role="alert" hidden></div>
+
+      <!-- Navegação -->
+      <div class="navegacao" id="navegacao">
+        <button type="button" id="btnVoltar" class="botao botao-secundario">VOLTAR</button>
+        <button type="button" id="btnAvancar" class="botao botao-primario">CONTINUAR</button>
+      </div>
+    </form>
+
+    <!-- TELA DE SUCESSO -->
+    <section id="telaSucesso" class="documento sucesso" hidden>
+      <div class="sucesso-selo" aria-hidden="true">✓</div>
+      <h2 id="tituloSucesso"></h2>
+      <p id="mensagemSucesso" class="sucesso-mensagem"></p>
+      <dl class="sucesso-dados">
+        <dt>Empresa</dt><dd id="sucEmpresa"></dd>
+        <dt>Protocolo</dt><dd id="sucProtocolo" class="protocolo"></dd>
+        <dt>Data e hora</dt><dd id="sucDataHora"></dd>
+        <dt>Decisão registrada</dt><dd id="sucDecisao"></dd>
+        <dt>Código de verificação</dt><dd id="sucCodigo" class="codigo"></dd>
+      </dl>
+      <div id="avisoEnvio" class="quadro" hidden></div>
+      <div class="navegacao navegacao-centro">
+        <button type="button" id="btnComprovante" class="botao botao-secundario">VISUALIZAR COMPROVANTE</button>
+        <button type="button" id="btnFinalizar" class="botao botao-primario">FINALIZAR</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de confirmação -->
+  <div id="modalConfirmacao" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-caixa">
+      <h3 id="modalTitulo">Confirmação</h3>
+      <p>Você confirma que deseja formalizar esta decisão?</p>
+      <p id="modalDecisao" class="modal-decisao"></p>
+      <div class="navegacao navegacao-centro">
+        <button type="button" id="btnModalVoltar" class="botao botao-secundario">VOLTAR E REVISAR</button>
+        <button type="button" id="btnModalConfirmar" class="botao botao-primario">SIM, CONFIRMAR DECISÃO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Processando -->
+  <div id="telaProcessando" class="modal" hidden>
+    <div class="modal-caixa modal-processando">
+      <div class="carregando" aria-hidden="true"></div>
+      <p id="textoProcessando">Gerando o termo...</p>
+    </div>
+  </div>
+
+  <footer class="rodape">
+    <p><strong>Empresarial Assessoria Contábil</strong></p>
+    <p id="rodapeEndereco"></p>
+    <p>Este termo é um instrumento de formalização documental e não substitui a análise e a orientação técnica do escritório.</p>
+  </footer>
+
+  <script src="assets/jspdf.umd.min.js"></script>
+  <script src="assets/conteudo.js"></script>
+  <script src="assets/pdf.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
