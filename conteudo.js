@@ -21,10 +21,10 @@ window.CONTEUDO = {
      ------------------------------------------------------------------ */
   CONFIG: {
     // true = modo demonstração: gera o PDF, mas NÃO envia ao escritório.
-    MODO_DEMO: true,
+    MODO_DEMO: false,
 
     // URL do Apps Script implantado como "App da Web" (termina em /exec).
-    ENDPOINT: '',
+    ENDPOINT: 'https://script.google.com/macros/s/AKfycbxpNED6-DQbe8V-G5a0bZL_-3sbl4n-5zjzsHhxfABVv088-fYDwoGyO9YoFjB83Imj/exec',
 
     // Prefixo do protocolo. Formato final: EMP-PROLAB-2026-DDDNNN
     prefixoProtocolo: 'EMP-PROLAB',
