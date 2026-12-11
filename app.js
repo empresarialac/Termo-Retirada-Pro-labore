@@ -552,8 +552,12 @@
       method: 'POST', body: payload, redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       signal: controle ? controle.signal : undefined
-    }).then(function (r) { return r.json(); })
-      .then(function (j) { clearTimeout(timer); return j && j.ok ? 'ENVIADO' : 'FALHA'; })
+    }).then(function (r) { return r.text(); })
+      .then(function (t) {
+        clearTimeout(timer);
+        try { var j = JSON.parse(t); return j && j.ok ? 'ENVIADO' : 'FALHA'; }
+        catch (e) { return 'FALHA'; }   // o Apps Script respondeu com página de erro
+      })
       .catch(function () {
         clearTimeout(timer);
         // Segunda tentativa "às cegas": o Apps Script ignora protocolo repetido
@@ -578,11 +582,17 @@
     var aviso = $('avisoEnvio');
     var msgs = {
       DEMO: ['quadro-atencao', 'Modo demonstração: o termo foi gerado, mas não foi enviado ao escritório. Baixe o comprovante para conferir.'],
-      ENVIADO_SEM_CONFIRMACAO: ['quadro-atencao', 'O termo foi encaminhado, mas a confirmação de recebimento não retornou. Guarde o comprovante e, se quiser, envie uma cópia para ' + C.escritorio.email + '.'],
+      ENVIADO_SEM_CONFIRMACAO: ['quadro-alerta', 'Não foi possível confirmar o recebimento do termo pelo escritório. O comprovante em PDF foi baixado: envie-o para ' + C.escritorio.email + ', informando o protocolo.'],
       FALHA: ['quadro-alerta', 'O termo foi gerado, mas o envio automático não se completou. Baixe o comprovante e envie para ' + C.escritorio.email + ', informando o protocolo.']
     };
     if (msgs[d.statusEnvio]) { aviso.className = 'quadro ' + msgs[d.statusEnvio][0]; aviso.textContent = msgs[d.statusEnvio][1]; aviso.hidden = false; }
-    if (d.statusEnvio === 'FALHA') baixarComprovante();
+    if (d.statusEnvio === 'FALHA' || d.statusEnvio === 'ENVIADO_SEM_CONFIRMACAO') {
+      definirTexto('tituloSucesso', 'TERMO GERADO — ENVIO NÃO CONFIRMADO');
+      definirTexto('mensagemSucesso', 'Sua manifestação foi registrada no comprovante abaixo, mas o envio automático ao escritório não foi confirmado.');
+      var selo = document.querySelector('.sucesso-selo');
+      if (selo) { selo.textContent = '!'; selo.style.background = '#B7791F'; }
+      baixarComprovante();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
